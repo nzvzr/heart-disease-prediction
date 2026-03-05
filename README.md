@@ -1,95 +1,125 @@
-# Heart Disease Prediction (heart.csv)
+# Heart Disease Prediction using Machine Learning
 
-This repository contains a reproducible machine learning pipeline for predicting heart disease using the `heart.csv` dataset.
+This project builds and compares several machine learning models to predict the presence of heart disease based on clinical patient data.
 
----
-
-# Project Overview
-
-Goal: build and evaluate classification models to predict the presence of heart disease from patient features (clinical measurements).
-
-Typical workflow:
-
-1. Data loading and exploration  
-2. Data preprocessing  
-3. Model training  
-4. Model evaluation  
-5. Result visualization  
-
----
-
-# Repository Structure
-
-```
-heart-disease-prediction/
-├── notebooks/        Exploration + training notebooks
-├── src/              Reusable Python modules (training/evaluation)
-├── data/             Dataset folder (heart.csv)
-├── results/          Generated figures, tables, and metrics
-├── requirements.txt  Python dependencies
-└── README.md
-```
+The goal is to identify which models perform best and analyze the most important medical features associated with cardiovascular risk.
 
 ---
 
 # Dataset
 
-Place `heart.csv` in:
+Dataset: Heart Disease dataset
+
+- 918 observations
+- 11 clinical features
+- 1 target variable
+
+Target variable:
 
 ```
-data/raw/heart.csv
+HeartDisease
 ```
+
+- 0 → No heart disease  
+- 1 → Heart disease present
+
+Typical features include:
+
+- Age
+- Sex
+- ChestPainType
+- RestingBP
+- Cholesterol
+- MaxHR
+- ExerciseAngina
+- Oldpeak
+- ST_Slope
+
+---
+
+# Project Structure
+
+```
+heart-disease-prediction
+│
+├── notebooks
+│   └── 01_heart_classification.ipynb
+│
+├── data
+│   └── raw
+│       └── heart.csv
+│
+├── results
+│   ├── model_comparison.csv
+│   ├── model_comparison.png
+│   ├── roc_curves.png
+│   ├── confusion_matrix.png
+│   └── best_model.pkl
+│
+├── requirements.txt
+└── README.md
+```
+
+---
 
 # Installation
 
 Create a virtual environment and install dependencies.
 
-### Windows
-
 ```
 python -m venv .venv
+```
+
+Activate environment:
+
+Windows
+
+```
 .venv\Scripts\activate
-pip install -r requirements.txt
 ```
 
-### Mac / Linux
+Install dependencies:
 
 ```
-python3 -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ---
 
-# How to Run
+# How to Run the Project
 
-1. Open the notebook:
+Open the notebook:
 
 ```
 notebooks/01_heart_classification.ipynb
 ```
 
-2. Run all cells.
+Run all cells to:
 
-The notebook will:
-
-- Load the dataset
-- Train classification models
-- Evaluate performance
-- Generate visualizations
+1. Load and explore the dataset
+2. Perform data preprocessing
+3. Train multiple machine learning models
+4. Evaluate model performance
+5. Generate visualizations and results
 
 ---
 
-# Models & Evaluation
+# Machine Learning Models Tested
 
-Typical models used:
+The following models were implemented and compared:
 
-- Logistic Regression
+- k-Nearest Neighbors (kNN)
+- Decision Tree
 - Random Forest
+- Logistic Regression
+- Neural Network (MLP)
 - Support Vector Machine (SVM)
 
-Evaluation metrics:
+---
+
+# Evaluation Metrics
+
+Models were evaluated using:
 
 - Accuracy
 - Precision
@@ -97,42 +127,69 @@ Evaluation metrics:
 - F1 Score
 - ROC-AUC
 
-Visualizations:
+Cross-validation was also performed to estimate model robustness.
 
-- Confusion matrix
-- ROC curve
-- Feature importance (if applicable)
+---
+
+# Hyperparameter Optimization
+
+The best performing model was further optimized using:
+
+```
+GridSearchCV
+```
+
+Parameters tuned for Random Forest include:
+
+- number of trees
+- maximum depth
+- minimum samples per split
 
 ---
 
 # Results
 
-Outputs such as figures and evaluation metrics are saved in:
+Model comparison results are saved in:
 
 ```
-results/
+results/model_comparison.csv
 ```
 
-Examples:
+Visualizations generated:
 
+- model performance comparison
+- ROC curves
 - confusion matrix
-- ROC curve
-- model performance tables
+
+Example outputs stored in the `results` folder.
 
 ---
 
-# Future Improvements
+# Key Findings
 
-Possible extensions:
+Important predictors of heart disease include:
 
-- Hyperparameter tuning
-- Cross-validation pipelines
-- Feature selection
-- Gradient boosting models (XGBoost / LightGBM)
-- Model deployment (API)
+- ST_Slope
+- ChestPainType
+- ExerciseAngina
+- MaxHR
+- Oldpeak
+
+Random Forest and Logistic Regression achieved the best predictive performance on this dataset.
 
 ---
 
-# License
+# Possible Improvements
 
-This project is intended for academic and educational purposes.
+Future improvements could include:
+
+- testing gradient boosting models (XGBoost / LightGBM)
+- performing feature selection
+- testing additional hyperparameter tuning
+- validating the model on external datasets
+
+---
+
+# Author
+
+Machine Learning project focused on medical classification and model comparison.
