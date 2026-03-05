@@ -147,23 +147,35 @@ Parameters tuned for Random Forest include:
 
 ---
 
-# Results
+---
 
-Model comparison results are saved in:
+## Results
 
-```
-results/model_comparison.csv
-```
+The best performing model was **Random Forest**, achieving strong performance on the test set.
 
-Visualizations generated:
+### Model Comparison
 
-- model performance comparison
-- ROC curves
-- confusion matrix
+![Model Comparison](results/model_comparison.png)
 
-Example outputs stored in the `results` folder.
+### ROC Curves
+
+![ROC Curves](results/roc_curves.png)
+
+### Confusion Matrix
+
+![Confusion Matrix](results/confusion_matrix.png)
 
 ---
+
+## Key Findings
+
+Important predictors of heart disease include:
+
+- ST_Slope
+- ChestPainType
+- ExerciseAngina
+- MaxHR
+- Oldpeak
 
 # Key Findings
 
